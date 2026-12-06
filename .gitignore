@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+*.so
+*.dylib
+*.dll
+*.o
+cpp/build/
+.DS_Store

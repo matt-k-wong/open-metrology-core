@@ -18,6 +18,8 @@ open-metrology-core/
 │   ├── bounded_nearest.cpp          # Zero-dependency C++17 median-split AABB BVH
 │   └── test_bounded_nearest.cpp     # O(N*M) brute-force equivalence & edge-case suite
 ├── src/open_metrology_core/
+│   ├── cli.py                       # `open-metrology` CLI (`mesh-diff`, `laser-line`)
+│   ├── io.py                        # Zero-dependency binary/ASCII STL & PLY readers
 │   ├── mesh_distance.py             # ctypes bridge to libbounded_nearest
 │   ├── registration.py              # SE(3) twists, robust ICP, multiscale ICP, pose-graph opt
 │   ├── fusion.py                    # Voxel/surfel fusion, MAD consensus, TSDF + Surface Nets
@@ -63,6 +65,19 @@ make test
 
 # Run the reproducible synthetic benchmark suite
 make bench
+```
+
+### CLI Usage
+
+```bash
+# Compare a 3D scan (.ply or .stl) against a reference CAD mesh (.stl) using the C++17 BVH engine
+open-metrology mesh-diff scan.ply reference.stl --icp --tolerance 0.25
+
+# Machine-readable JSON output for automated QA / CI pipelines
+open-metrology mesh-diff scan.ply reference.stl --json
+
+# Extract subpixel laser-stripe centerlines from a camera image to CSV
+open-metrology laser-line frame.png --channel red --method gaussian --out stripe.csv
 ```
 
 ---

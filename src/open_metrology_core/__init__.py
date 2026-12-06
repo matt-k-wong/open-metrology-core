@@ -6,6 +6,11 @@ from .fusion import (
     robust_consensus_fusion,
     voxel_grid_fusion,
 )
+from .io import (
+    load_ply_points,
+    load_points,
+    load_stl_triangles,
+)
 from .laser_triangulation import (
     LaserPlaneModel,
     extract_subpixel_laser_line,
@@ -38,6 +43,9 @@ __all__ = [
     "fit_laser_plane_robust",
     "icp_point_to_plane",
     "icp_point_to_point",
+    "load_ply_points",
+    "load_points",
+    "load_stl_triangles",
     "multiscale_icp",
     "nearest_mesh_distance",
     "normal_splat_tsdf_surface_nets",

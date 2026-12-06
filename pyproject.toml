@@ -20,6 +20,9 @@ dev = [
     "pytest>=8.0",
 ]
 
+[project.scripts]
+open-metrology = "open_metrology_core.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

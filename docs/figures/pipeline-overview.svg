@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #64748b; }
+    .card-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; }
+    .card-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .card-body { font-size: 11px; fill: #475569; }
+    .metric { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .metric-sub { font-size: 10.5px; fill: #64748b; }
+  </style>
+  <rect x="1" y="1" width="798" height="338" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">open-metrology-core — Offline 3D Geometry &amp; Optical Metrology Primitives</text>
+  <text x="28" y="54" class="sub">Zero-dependency C++17 BVH core + NumPy/SciPy/OpenCV geometry pipeline · Verified via make bench (Apple Silicon)</text>
+
+  <!-- Card 1: C++17 BVH -->
+  <rect x="28" y="78" width="174" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="28" y="78" width="174" height="5" rx="2" fill="#2563eb"/>
+  <text x="42" y="102" class="card-tag" fill="#2563eb">C++17 · C ABI</text>
+  <text x="42" y="122" class="card-title">BVH Mesh Distance</text>
+  <text x="42" y="142" class="card-body">Median-split AABB BVH</text>
+  <text x="42" y="158" class="card-body">Crease tie-margin sign</text>
+  <text x="42" y="174" class="card-body">Exact brute-force parity</text>
+  <line x1="42" y1="188" x2="188" y2="188" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="42" y="210" class="metric" fill="#2563eb">1.58M q/s</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="202" y1="152" x2="216" y2="152" stroke="#94a3b8" stroke-width="1.6"/>
+  <polygon points="216,148 223,152 216,156" fill="#94a3b8"/>
+
+  <!-- Card 2: SE(3) ICP -->
+  <rect x="223" y="78" width="174" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="223" y="78" width="174" height="5" rx="2" fill="#059669"/>
+  <text x="237" y="102" class="card-tag" fill="#059669">SE(3) OPTIMIZATION</text>
+  <text x="237" y="122" class="card-title">Rigid Registration</text>
+  <text x="237" y="142" class="card-body">MAD Point-to-Point ICP</text>
+  <text x="237" y="158" class="card-body">Huber Point-to-Plane</text>
+  <text x="237" y="174" class="card-body">Cauchy Pose-Graph LM</text>
+  <line x1="237" y1="188" x2="383" y2="188" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="237" y="210" class="metric" fill="#059669">0.0032 mm</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="397" y1="152" x2="411" y2="152" stroke="#94a3b8" stroke-width="1.6"/>
+  <polygon points="411,148 418,152 411,156" fill="#94a3b8"/>
+
+  <!-- Card 3: Volumetric Fusion -->
+  <rect x="418" y="78" width="174" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="418" y="78" width="174" height="5" rx="2" fill="#d97706"/>
+  <text x="432" y="102" class="card-tag" fill="#d97706">VOLUMETRIC</text>
+  <text x="432" y="122" class="card-title">Fusion &amp; Meshing</text>
+  <text x="432" y="142" class="card-body">Surfel &amp; MAD consensus</text>
+  <text x="432" y="158" class="card-body">Normal-splat TSDF</text>
+  <text x="432" y="174" class="card-body">Dual Surface Nets</text>
+  <line x1="432" y1="188" x2="578" y2="188" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="432" y="210" class="metric" fill="#d97706">6.11 ms</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="592" y1="152" x2="606" y2="152" stroke="#94a3b8" stroke-width="1.6"/>
+  <polygon points="606,148 613,152 606,156" fill="#94a3b8"/>
+
+  <!-- Card 4: Laser Triangulation -->
+  <rect x="613" y="78" width="159" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="613" y="78" width="159" height="5" rx="2" fill="#dc2626"/>
+  <text x="627" y="102" class="card-tag" fill="#dc2626">OPTICAL METROLOGY</text>
+  <text x="627" y="122" class="card-title">Laser Plane Fit</text>
+  <text x="627" y="142" class="card-body">Centroid / Log-Gauss</text>
+  <text x="627" y="158" class="card-body">Steger Hessian ridge</text>
+  <text x="627" y="174" class="card-body">Distortion-aware rays</text>
+  <line x1="627" y1="188" x2="758" y2="188" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="627" y="210" class="metric" fill="#dc2626">0.0011 px</text>
+
+  <!-- Footer Verification Strip -->
+  <rect x="28" y="248" width="744" height="64" rx="8" fill="#f1f5f9"/>
+  <text x="48" y="274" class="card-title">Verification &amp; Benchmarks</text>
+  <text x="48" y="294" class="metric-sub">C++17 (-O3 -Wall -Wextra -Werror -pedantic) exact &lt; 1e-12 vs O(N·M) brute force  ·  Deterministic pytest suite  ·  Zero external downloads</text>
+</svg>

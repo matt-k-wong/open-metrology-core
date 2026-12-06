@@ -7,6 +7,8 @@ Hardware-independent **3D geometry, rigid registration, volumetric fusion, and o
 
 Designed for reproducible offline metrology, spatial verification, and optical sensor prototyping without black-box vendor SDK dependencies.
 
+![open-metrology-core Architecture & Benchmarks](docs/figures/pipeline-overview.svg)
+
 ---
 
 ## Architecture

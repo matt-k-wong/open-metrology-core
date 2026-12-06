@@ -1,5 +1,8 @@
 # open-metrology-core
 
+[![CI](https://github.com/matt-k-wong/open-metrology-core/actions/workflows/ci.yml/badge.svg)](https://github.com/matt-k-wong/open-metrology-core/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Hardware-independent **3D geometry, rigid registration, volumetric fusion, and optical laser-triangulation primitives** written from scratch in **C++17** and **Python** (NumPy / SciPy / OpenCV).
 
 Designed for reproducible offline metrology, spatial verification, and optical sensor prototyping without black-box vendor SDK dependencies.

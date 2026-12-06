@@ -93,3 +93,24 @@ def test_pose_graph_loop_closure_and_robust_outlier_rejection():
     opt_robust = optimize_pose_graph(n_frames, drifted, edges + [bad_edge], rotation_scale=20.0, robust=True)
     rob_err = np.mean([pose_error(opt_robust[i], true_poses[i])[0] for i in range(1, n_frames)])
     assert rob_err < drift_err
+
+
+def test_icp_empty_clouds_and_underdetermined_pose_graph():
+    empty = np.zeros((0, 3), dtype=np.float64)
+    pts = np.array([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float64)
+    init = se3_from_twist(np.array([0.1, -0.2, 0.3, 1.0, 2.0, 3.0]))
+
+    np.testing.assert_allclose(icp_point_to_point(empty, pts, init_pose=init, min_inliers=0), init)
+    np.testing.assert_allclose(icp_point_to_point(pts, empty, init_pose=init, min_inliers=0), init)
+    np.testing.assert_allclose(icp_point_to_plane(empty, pts, pts, init_pose=init, min_inliers=0), init)
+    np.testing.assert_allclose(icp_point_to_plane(pts, empty, empty, init_pose=init, min_inliers=0), init)
+
+    poses = [np.eye(4), se3_from_twist(np.array([0.0, 0.0, 0.1, 1.0, 0.0, 0.0])), np.eye(4)]
+    no_edges = optimize_pose_graph(3, poses, [])
+    np.testing.assert_allclose(no_edges[1], poses[1])
+
+    # 1 edge (6 residuals) for 2 free frames (12 variables) is underdetermined for LM
+    T_01 = se3_from_twist(np.array([0.0, 0.0, 0.2, 2.0, 0.0, 0.0]))
+    underdet = optimize_pose_graph(3, poses, [(0, 1, T_01, 1.0)], robust=False)
+    t_err, r_err = pose_error(underdet[1], T_01)
+    assert t_err < 1e-4 and r_err < 1e-3

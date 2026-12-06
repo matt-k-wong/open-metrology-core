@@ -204,7 +204,7 @@ def fit_laser_plane_ransac(
 
     inlier_pts = pts[best_inliers] if int(np.sum(best_inliers)) >= 3 else pts
     centroid = np.mean(inlier_pts, axis=0)
-    _, _, vt = np.linalg.svd(inlier_pts - centroid)
+    _, _, vt = np.linalg.svd(inlier_pts - centroid, full_matrices=False)
     normal = vt[-1]
     normal /= np.linalg.norm(normal)
     if normal[2] < 0:
@@ -257,7 +257,7 @@ def fit_laser_plane_robust(
         inl = dist <= max(2.5 * best_med, inlier_thresh_mm)
         inlier_pts = pts[inl] if int(np.sum(inl)) >= 3 else pts
         centroid = np.mean(inlier_pts, axis=0)
-        _, _, vt = np.linalg.svd(inlier_pts - centroid)
+        _, _, vt = np.linalg.svd(inlier_pts - centroid, full_matrices=False)
         normal = vt[-1]
         normal /= np.linalg.norm(normal)
         if normal[2] < 0:

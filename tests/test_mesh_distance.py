@@ -67,3 +67,10 @@ def test_invalid_inputs_raise():
         nearest_mesh_distance(np.zeros((0, 3, 3)), np.zeros((1, 3)))
     with pytest.raises(ValueError):
         nearest_mesh_distance(tris, np.zeros((4, 2)))
+
+    bad_tris = tris.copy()
+    bad_tris[0, 0, 0] = np.nan
+    with pytest.raises(ValueError):
+        nearest_mesh_distance(bad_tris, np.zeros((1, 3)))
+    with pytest.raises(ValueError):
+        nearest_mesh_distance(tris, np.array([[np.inf, 0.0, 0.0]]))

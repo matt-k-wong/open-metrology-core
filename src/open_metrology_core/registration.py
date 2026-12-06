@@ -51,6 +51,8 @@ def icp_point_to_point(
     T = np.eye(4, dtype=np.float64) if init_pose is None else np.array(init_pose, dtype=np.float64, copy=True)
     src_f = np.asarray(src, dtype=np.float64)
     dst_f = np.asarray(dst, dtype=np.float64)
+    if len(src_f) == 0 or len(dst_f) == 0:
+        return T
     tree = cKDTree(dst_f)
 
     for _ in range(max_iter):
@@ -101,6 +103,8 @@ def icp_point_to_plane(
     src_f = np.asarray(src, dtype=np.float64)
     dst_f = np.asarray(dst, dtype=np.float64)
     nrm_f = np.asarray(dst_normals, dtype=np.float64)
+    if len(src_f) == 0 or len(dst_f) == 0:
+        return T
     tree = cKDTree(dst_f)
 
     for _ in range(max_iter):
@@ -184,7 +188,7 @@ def optimize_pose_graph(
 
     Frame 0 is held fixed as the gauge anchor.
     """
-    if n_frames < 2:
+    if n_frames < 2 or (not edges and not anchor_priors):
         return [np.array(p, dtype=np.float64, copy=True) for p in init_poses]
 
     scale = np.array([rotation_scale] * 3 + [1.0] * 3, dtype=np.float64)
@@ -204,6 +208,7 @@ def optimize_pose_graph(
                 res.append(w_ext * scale * err)
         return np.concatenate(res)
 
+    n_residuals = 6 * (len(edges) + (len(anchor_priors) if anchor_priors else 0))
     if robust:
         sol = least_squares(
             residuals,
@@ -212,6 +217,14 @@ def optimize_pose_graph(
             loss="cauchy",
             f_scale=1.5,
             max_nfev=max(200, 20 * len(x0)),
+        )
+    elif n_residuals < len(x0):
+        # MINPACK 'lm' rejects underdetermined systems (n_residuals < n_vars).
+        sol = least_squares(
+            residuals,
+            x0,
+            method="trf",
+            max_nfev=max(400, 40 * len(x0)),
         )
     else:
         sol = least_squares(

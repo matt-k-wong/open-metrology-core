@@ -121,8 +121,8 @@ def normal_splat_tsdf_surface_nets(
     bmin = pts_f.min(axis=0) - 2.0 * voxel_size
     bmax = pts_f.max(axis=0) + 2.0 * voxel_size
     shape = np.ceil((bmax - bmin) / voxel_size).astype(int) + 1
-    if int(np.prod(shape)) > max_voxels:
-        scale = (float(np.prod(shape)) / (0.8 * max_voxels)) ** (1.0 / 3.0)
+    while int(np.prod(shape)) > max_voxels:
+        scale = max((float(np.prod(shape)) / (0.8 * max_voxels)) ** (1.0 / 3.0), 1.05)
         voxel_size *= scale
         trunc_dist = 3.0 * voxel_size
         shape = np.ceil((bmax - bmin) / voxel_size).astype(int) + 1
@@ -214,6 +214,8 @@ def evaluate_reconstruction_vs_reference(
     """Compute symmetric point-to-point surface discrepancy metrics against a reference cloud."""
     pred_a = np.asarray(pred_pts, dtype=np.float64)
     ref_a = np.asarray(ref_pts, dtype=np.float64)
+    if len(pred_a) == 0 or len(ref_a) == 0:
+        raise ValueError("pred_pts and ref_pts must be non-empty")
     if ref_tree is None:
         ref_tree = cKDTree(ref_a)
     d_p2r, _ = ref_tree.query(pred_a, k=1)

@@ -100,6 +100,8 @@ def nearest_mesh_distance(
     nrms = compute_face_normals(tris) if face_normals is None else np.ascontiguousarray(face_normals, dtype=np.float64)
     if nrms.shape != (tris.shape[0], 3):
         raise ValueError(f"Expected face_normals of shape {(tris.shape[0], 3)}, got {nrms.shape}")
+    if not (np.all(np.isfinite(tris)) and np.all(np.isfinite(pts)) and np.all(np.isfinite(nrms))):
+        raise ValueError("triangles, points, and face_normals must contain only finite values")
 
     n_pts = pts.shape[0]
     hits = np.empty(n_pts, dtype=np.int32)

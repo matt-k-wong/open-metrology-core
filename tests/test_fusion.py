@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from open_metrology_core import (
     evaluate_reconstruction_vs_reference,
@@ -70,3 +71,16 @@ def test_tsdf_surface_nets_reconstructs_sphere_with_sensor_orientation():
     assert len(faces) > 800
     radii = np.linalg.norm(verts, axis=1)
     assert abs(float(np.median(radii)) - 15.0) < 0.75
+
+
+def test_tsdf_respects_max_voxels_on_flat_cloud_and_empty_eval_raises():
+    # High-aspect-ratio flat sheet where thin axis hits floor >= 2
+    pts = np.array([[0.0, 0.0, 0.0], [1000.0, 1000.0, 0.0]], dtype=np.float32)
+    nrms = np.array([[0.0, 0.0, 1.0], [0.0, 0.0, 1.0]], dtype=np.float32)
+    verts, faces = normal_splat_tsdf_surface_nets(pts, nrms, voxel_size=0.1, max_voxels=50_000)
+    assert verts.shape[1] == 3 and faces.shape[1] == 3
+
+    with pytest.raises(ValueError):
+        evaluate_reconstruction_vs_reference(np.zeros((0, 3)), pts)
+    with pytest.raises(ValueError):
+        evaluate_reconstruction_vs_reference(pts, np.zeros((0, 3)))

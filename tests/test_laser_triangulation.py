@@ -88,3 +88,17 @@ def test_distortion_aware_ray_plane_intersection():
     err_pinhole = float(np.sqrt(np.mean(np.sum((pts_3d_pinhole - pts_3d_gt) ** 2, axis=1))))
     assert err_undist < 1e-3
     assert err_undist < 0.01 * err_pinhole
+
+
+@pytest.mark.parametrize("method", ["ransac", "lmeds"])
+def test_laser_plane_fitting_large_cloud_uses_economy_svd(method: str):
+    rng = np.random.default_rng(102)
+    n_true = np.array([0.0, 0.0, 1.0])
+    d_true = -100.0
+    xy = rng.uniform(-50.0, 50.0, size=(25_000, 2))
+    z = np.full(len(xy), -d_true) + rng.normal(0.0, 0.02, size=len(xy))
+    pts = np.column_stack([xy, z])
+
+    model = fit_laser_plane_robust(pts, method=method, iters=30, inlier_thresh_mm=0.5, seed=7)
+    assert abs(float(np.dot(model.normal, n_true))) > 0.9999
+    assert abs(model.d_mm - d_true) < 0.1
